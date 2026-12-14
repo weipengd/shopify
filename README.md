@@ -13,4 +13,6 @@ Use the first calculation for a competitor price report. Match currency, market 
 
 [See the variant comparison guide](https://shopify.formqivo.com/compare-shopify-variants/) · [Store Inspector for Chrome](https://chromewebstore.google.com/detail/hfbghdaiaiifpfipniohbfmghhedgoae?utm_source=github&utm_medium=referral&utm_campaign=price_example)
 
+[Download a blank competitor price tracking CSV template](https://shopify.formqivo.com/competitor-price-tracking-template/?utm_source=github&utm_medium=referral&utm_campaign=price_template_v1).
+
 We publish Store Inspector. It saves observations when you scan a public page. It does not monitor prices in the background.
