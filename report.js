@@ -1,0 +1,1 @@
+document.getElementById('copy-report').addEventListener('click',async()=>{const s=document.getElementById('copy-status');try{await navigator.clipboard.writeText(document.getElementById('report-text').innerText);s.textContent='Copied to clipboard.'}catch{s.textContent='Select the template text and copy it manually.'}});
