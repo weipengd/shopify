@@ -40,7 +40,7 @@
 <output id="result" aria-live="polite">With the example above, the discounted subtotal is 77. The cart is 3 short under the after-discount rule.</output>
 <noscript>Enable JavaScript to recalculate the example with your amounts.</noscript>
 <p>Use a dot for decimals, with up to three decimal places. Changing an amount or rule clears the checks below.</p>
-<button type="reset">Reset example and checks</button>
+<button type="button" id="resetExample">Reset example and checks</button>
 </form>
 <h2>Try the offer on a phone</h2>
 <p>Start with an empty test cart. Stop before placing an order. Tick each step after comparing the actual behavior with the offer.</p>
@@ -76,6 +76,6 @@ function calculate(){
 }
 byId('offer').addEventListener('input',()=>{checks.forEach(c=>c.checked=false);count();calculate()});
 checks.forEach(c=>c.addEventListener('change',count));
-byId('offer').addEventListener('reset',()=>queueMicrotask(()=>{count();calculate()}));
+byId('resetExample').addEventListener('click',()=>{byId('offer').reset();count();calculate()});
 calculate();
 </script><footer class="compact-footer"><div class="wrap compact-foot"><div><b>Apps &amp; tools for Shopify</b><small>Independent developer. Not affiliated with Shopify.</small></div><nav aria-label="Footer"><a href="/products/">Products</a><a href="/guides/">Solutions</a><a href="/tools/">Free tools</a><a href="/support/">Support</a><a href="https://cartguard-dev.onrender.com/privacy">App privacy</a><a href="/store-inspector/privacy/">Store Inspector privacy</a></nav></div></footer></body></html>
