@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify Free Gift Threshold Test | Yunvoro Labs</title>
+<meta name="description" content="Check a free gift offer before and after a discount. Compare the cart drawer, full cart and checkout on a phone in each market."><link rel="canonical" href="https://shopify.formqivo.com/tools/gift-threshold-check/">
+<meta property="og:title" content="Shopify Free Gift Threshold Test | Yunvoro Labs"><meta property="og:description" content="Check a free gift offer before and after a discount. Compare the cart drawer, full cart and checkout on a phone in each market."><meta property="og:type" content="website"><meta property="og:url" content="https://shopify.formqivo.com/tools/gift-threshold-check/">
+<link rel="icon" href="/hub-mark.svg"><link rel="stylesheet" href="/hub.css">
+<style>
+#main{max-width:800px;padding:32px 0 80px}
+#main h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.04em;line-height:1.12}
+#main h2{font-size:22px;line-height:1.28;margin:28px 0 10px}
+#main p{margin:8px 0 16px}#main a{color:var(--main2);text-decoration:underline;text-underline-offset:3px}
+#main form{padding:clamp(16px,3vw,28px);background:var(--lav);border-radius:18px;margin-top:22px}
+#main form h2{margin:0 0 12px}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#main label{display:block;font-weight:600;font-size:15px}
+#main input[type=text],#main select{color:var(--ink);background:white;display:block;font:inherit;font-weight:400;border:1px solid #a4a5c4;width:100%;min-width:0;border-radius:9px;padding:10px;font-size:16px;margin:4px 0 10px}
+#main output{display:block;background:white;border-radius:10px;padding:14px;margin:10px 0;font-weight:650}
+#main button{border:0;background:transparent;color:var(--main2);padding:8px 0;font-weight:650}
+#main .test{display:flex;align-items:flex-start;padding:13px 0;gap:12px;border-bottom:1px solid var(--line);font-size:16px;font-weight:400;cursor:pointer}
+#main input[type=checkbox]{accent-color:var(--main);width:20px;height:20px;flex:none;margin:3px 0}
+#main .test:has(:checked){color:#08644d}
+#main aside{margin-top:25px;padding:1px 22px 15px;background:#f0f9f6;border-radius:15px}
+@media(max-width:580px){.amounts{grid-template-columns:1fr;gap:2px}}
+@media print{.mast,footer,#main button,.skip{display:none}#main{padding:0}}
+</style></head><body><a href="#main" class="skip">Skip to content</a><header class="mast"><div class="wrap nav"><a class="brand" href="/" aria-label="Shopify apps and tools home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#4F46E5"/><rect x="8" y="8" width="10" height="10" rx="2.5" fill="#fff"/><rect x="22" y="8" width="10" height="10" rx="2.5" fill="#C4B5FD"/><rect x="8" y="22" width="10" height="10" rx="2.5" fill="#C4B5FD"/><rect x="22" y="22" width="10" height="10" rx="2.5" fill="#fff"/></svg><span>Shopify Apps &amp; Tools</span></a><nav aria-label="Main navigation"><a href="/products/">Products</a><a href="/tools/" aria-current="page">Free tools</a><a href="/guides/">Solutions</a><a href="/support/">Support</a></nav><a class="btn navbtn" href="/products/">Browse apps<span aria-hidden="true">→</span></a></div></header>
+
+<main id="main" class="page wrap">
+<div class="crumb"><a href="/tools/">Free tools</a> / Gift threshold test</div>
+<span class="label">SHOPIFY · MANUAL CART TEST</span>
+<h1>Does the free gift survive a discount?</h1>
+<p class="pagelead">A customer has 82 in the cart. Your banner promises a gift at 80. They apply a discount of 5. Should the gift stay?</p>
+<p>Choose the rule you advertised, then compare it with what your phone shows. This worksheet runs in your browser and does not connect to your store.</p>
+<form id="offer" onsubmit="return false">
+<h2>Set up one market</h2>
+<p>Use the same currency for all three amounts. Count only eligible items. Enter the discount as an amount, not a percentage.</p>
+<div class="amounts">
+<label>Gift threshold<input type="text" inputmode="decimal" id="threshold" value="80"></label>
+<label>Eligible subtotal<input type="text" inputmode="decimal" id="subtotal" value="82"></label>
+<label>Discount amount<input type="text" inputmode="decimal" id="discount" value="5"></label>
+</div>
+<label>When does the cart qualify?<select id="basis"><option value="after">At or above the threshold after discounts</option><option value="before">At or above the threshold before discounts</option></select></label>
+<output id="result" aria-live="polite">With the example above, the discounted subtotal is 77. The cart is 3 short under the after-discount rule.</output>
+<noscript>Enable JavaScript to recalculate the example with your amounts.</noscript>
+<p>Use a dot for decimals, with up to three decimal places. Changing an amount or rule clears the checks below.</p>
+<button type="reset">Reset example and checks</button>
+</form>
+<h2>Try the offer on a phone</h2>
+<p>Start with an empty test cart. Stop before placing an order. Tick each step after comparing the actual behavior with the offer.</p>
+<label class="test"><input type="checkbox" form="offer">Build a cart just below the threshold. Check the gap shown in the drawer. Reach the exact threshold and check that the offer unlocks once.</label>
+<label class="test"><input type="checkbox" form="offer">Apply the discount where your store accepts it. Compare the gift and total with the expected result above. If it is a checkout-only code, check there before judging the drawer.</label>
+<label class="test"><input type="checkbox" form="offer">Lower the quantity or remove an item. Open the full cart, then refresh. Check that the gift, progress bar and final price still agree.</label>
+<label class="test"><input type="checkbox" form="offer">Add the item back once. Check for a duplicate gift or an old “you qualify” message. Repeat on the draft theme if you just changed it.</label>
+<label class="test"><input type="checkbox" form="offer">For the next market, compare shipping for the same parcel with and without the gift. Look for a larger box or a higher weight band. Then reset the example and test that market’s own offer.</label>
+<p id="count" role="status">0 of 5 steps checked</p>
+<h2>If the messages disagree</h2>
+<p>Write down the market, currency, subtotal, discount and the first screen that differed. If refreshing fixes the message while the cart contents stay correct, ask your theme developer to check when the drawer refreshes. If the gift rule differs on every screen, review the promotion settings first.</p>
+<a href="/guides/shopify-theme-update-checklist/">Compare a theme update →</a>
+<aside><h2>Did adding the item itself fail?</h2>
+<p><a href="/tools/mobile-cart-check/">Run the mobile cart check</a> before tapping again. A stale banner by itself does not establish a failed cart request.</p>
+<p>We’re Yunvoro Labs. Our free app, Yunvoro Cart Monitor &amp; Alerts, can flag recurring mobile cart errors in sampled visits with analytics consent. It cannot validate a gift rule, calculate shipping or monitor checkout.</p>
+<p>To start, enable the app embed in your published theme and save. Verify your store email and enable alerts for recurring errors.</p>
+<a href="https://apps.shopify.com/cartguard-1?utm_source=shopify_formqivo&amp;utm_medium=tool&amp;utm_campaign=gift_threshold">View the free app on Shopify ↗</a></aside>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const checks=Array.from(document.querySelectorAll('.test input'));
+function count(){byId('count').textContent=checks.filter(c=>c.checked).length+' of '+checks.length+' steps checked'}
+function display(n){return String(n/1000)}
+function calculate(){
+  const raw=['threshold','subtotal','discount'].map(id=>byId(id).value.trim());
+  const [goal,sub,off]=raw.map(v=>Math.round(Number(v)*1000));
+  const result=byId('result');
+  if(!raw.every(x=>/^\d{1,9}(?:\.\d{1,3})?$/.test(x))||goal<=0||off>sub){
+    result.textContent='Enter a positive threshold and nonnegative amounts. The discount cannot exceed the subtotal. Use up to 9 digits before the decimal and 3 after it.';return
+  }
+  const net=sub-off, before=byId('basis').value==='before', eligible=before?sub:net;
+  result.textContent='After discount: '+display(net)+'. Your rule counts '+display(eligible)+'. '+(eligible>=goal?'The cart qualifies for the gift.':'The cart is '+display(goal-eligible)+' short of the gift.');
+}
+byId('offer').addEventListener('input',()=>{checks.forEach(c=>c.checked=false);count();calculate()});
+checks.forEach(c=>c.addEventListener('change',count));
+byId('offer').addEventListener('reset',()=>queueMicrotask(()=>{count();calculate()}));
+calculate();
+</script><footer class="compact-footer"><div class="wrap compact-foot"><div><b>Apps &amp; tools for Shopify</b><small>Independent developer. Not affiliated with Shopify.</small></div><nav aria-label="Footer"><a href="/products/">Products</a><a href="/guides/">Solutions</a><a href="/tools/">Free tools</a><a href="/support/">Support</a><a href="https://cartguard-dev.onrender.com/privacy">App privacy</a><a href="/store-inspector/privacy/">Store Inspector privacy</a></nav></div></footer></body></html>
